@@ -312,6 +312,7 @@ exports.updateMemberProfile = async (req, res) => {
       arabicName,
       fathersName,
       whatsappNumber,
+      bloodGroup,
       faculty,
       degree,
       specialization,
@@ -332,7 +333,7 @@ exports.updateMemberProfile = async (req, res) => {
     const User = require("../models/User");
     const user = await User.findById(req.user.id);
 
-    if (fullName) user.fullName = fullName;
+    // Name is intentionally locked after registration; mobile and other details remain updatable.
     if (mobile) user.mobile = mobile;
     if (dob) user.dob = dob;
     if (address) user.address = address;
@@ -343,6 +344,7 @@ exports.updateMemberProfile = async (req, res) => {
     if (arabicName) member.arabicName = arabicName;
     if (fathersName) member.fathersName = fathersName;
     if (whatsappNumber) member.whatsappNumber = whatsappNumber;
+    if (bloodGroup) member.bloodGroup = bloodGroup;
     if (faculty) member.faculty = faculty;
     if (degree) member.degree = degree;
     if (specialization) member.specialization = specialization;
@@ -394,6 +396,7 @@ exports.createMemberDirectly = async (req, res) => {
       arabicName,
       fathersName,
       whatsappNumber,
+      bloodGroup,
       faculty,
       degree,
       specialization,
@@ -653,6 +656,91 @@ exports.updateMemberAdmin = async (req, res) => {
     res
       .status(200)
       .json({ success: true, message: "Member updated successfully" });
+  } catch (error) {
+    res.status(500).json({ success: false, message: error.message });
+  }
+};
+
+exports.exportMembersExcel = async (req, res) => {
+  try {
+    const ExcelJS = require("exceljs");
+    const members = await Member.find()
+      .populate("user", "fullName email mobile dob address state district")
+      .sort({ createdAt: -1 });
+
+    const workbook = new ExcelJS.Workbook();
+    const worksheet = workbook.addWorksheet("Members");
+
+    worksheet.columns = [
+      { header: "Membership Number", key: "memberId", width: 18 },
+      { header: "Name (Arabic)", key: "arabicName", width: 26 },
+      { header: "Name (English)", key: "fullName", width: 26 },
+      { header: "Mobile Number", key: "mobile", width: 18 },
+      { header: "Email Address", key: "email", width: 28 },
+      { header: "Education Level", key: "degree", width: 20 },
+      { header: "College / Faculty", key: "faculty", width: 26 },
+      { header: "Specialization", key: "specialization", width: 24 },
+      { header: "Graduation Year", key: "graduationYear", width: 16 },
+      { header: "Father's Name", key: "fathersName", width: 22 },
+      { header: "WhatsApp Number", key: "whatsappNumber", width: 18 },
+      { header: "Blood Group", key: "bloodGroup", width: 12 },
+      { header: "Date of Birth", key: "dob", width: 14 },
+      { header: "Occupation", key: "occupation", width: 20 },
+      { header: "Current Institution", key: "currentInstitution", width: 24 },
+      { header: "Address", key: "address", width: 30 },
+      { header: "City", key: "city", width: 16 },
+      { header: "District", key: "district", width: 16 },
+      { header: "State", key: "state", width: 16 },
+      { header: "Postal Code", key: "postalCode", width: 14 },
+      { header: "Status", key: "membershipStatus", width: 14 },
+      { header: "Joining Date", key: "joiningDate", width: 16 },
+    ];
+
+    worksheet.getRow(1).font = { bold: true, color: { argb: "FFFFFFFF" } };
+    worksheet.getRow(1).fill = {
+      type: "pattern",
+      pattern: "solid",
+      fgColor: { argb: "FF043927" },
+    };
+
+    members.forEach((m) => {
+      worksheet.addRow({
+        memberId: m.memberId || "",
+        arabicName: m.arabicName || "",
+        fullName: m.user?.fullName || "",
+        mobile: m.user?.mobile || "",
+        email: m.user?.email || "",
+        degree: m.degree || "",
+        faculty: m.faculty || "",
+        specialization: m.specialization || "",
+        graduationYear: m.graduationYear || "",
+        fathersName: m.fathersName || "",
+        whatsappNumber: m.whatsappNumber || "",
+        bloodGroup: m.bloodGroup || "",
+        dob: m.user?.dob ? new Date(m.user.dob).toISOString().split("T")[0] : "",
+        occupation: m.occupation || "",
+        currentInstitution: m.currentInstitution || "",
+        address: m.user?.address || "",
+        city: m.city || "",
+        district: m.user?.district || "",
+        state: m.user?.state || "",
+        postalCode: m.postalCode || "",
+        membershipStatus: m.membershipStatus || "",
+        joiningDate: m.joiningDate ? new Date(m.joiningDate).toISOString().split("T")[0] : "",
+      });
+    });
+
+    res.setHeader(
+      "Content-Type",
+      "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+    );
+    res.setHeader(
+      "Content-Disposition",
+      `attachment; filename="members_export_${Date.now()}.xlsx"`
+    );
+
+    await workbook.xlsx.write(res);
+    res.end();
   } catch (error) {
     res.status(500).json({ success: false, message: error.message });
   }

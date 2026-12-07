@@ -10,6 +10,7 @@ import {
   Eye,
   AlertTriangle,
   Printer,
+  FileSpreadsheet,
 } from "lucide-react";
 import api from "@/service/api";
 import { useSelector } from "react-redux";
@@ -18,9 +19,9 @@ import { canAccessAdminModule } from "@/lib/admin-permissions";
 import { IdCard } from "@/components/shared/id-card";
 
 const memberSchema = [
-  { name: "fullName", label: "Full Name", type: "text", required: true },
+  { name: "fullName", label: "Full Name (Locked on Edit)", type: "text", required: true, disabledOnEdit: true },
   { name: "email", label: "Email Address", type: "email", required: true },
-  { name: "mobile", label: "Mobile Number", type: "text", required: true },
+  { name: "mobile", label: "Registered Mobile Number", type: "text", required: true },
   {
     name: "password",
     label: "Set User Password",
@@ -28,9 +29,10 @@ const memberSchema = [
     required: true,
     placeholder: "Create a password for this user",
   },
-  { name: "arabicName", label: "Arabic Name", type: "text" },
+  { name: "arabicName", label: "Arabic Name (Locked on Edit)", type: "text", disabledOnEdit: true },
   { name: "fathersName", label: "Father's Name", type: "text" },
   { name: "whatsappNumber", label: "WhatsApp Number", type: "text" },
+  { name: "dob", label: "Date of Birth", type: "date" },
   {
     name: "bloodGroup",
     label: "Blood Group",
@@ -47,12 +49,15 @@ const memberSchema = [
     ],
   },
   { name: "faculty", label: "Al-Azhar Faculty", type: "text" },
-  { name: "degree", label: "Degree", type: "text" },
+  { name: "degree", label: "Education Level / Degree", type: "text" },
   { name: "specialization", label: "Specialization", type: "text" },
   { name: "graduationYear", label: "Graduation Year", type: "number" },
   { name: "occupation", label: "Occupation", type: "text" },
   { name: "currentInstitution", label: "Current Institution", type: "text" },
+  { name: "address", label: "Address", type: "text" },
   { name: "city", label: "City", type: "text" },
+  { name: "district", label: "District", type: "text" },
+  { name: "state", label: "State", type: "text" },
   { name: "postalCode", label: "Postal Code", type: "text" },
 ];
 
@@ -64,6 +69,28 @@ export default function Page() {
   const [isProcessing, setIsProcessing] = useState(false);
   const [isRejecting, setIsRejecting] = useState(false);
   const [rejectReason, setRejectReason] = useState("");
+  const [isExportingExcel, setIsExportingExcel] = useState(false);
+
+  const handleExportExcel = async () => {
+    setIsExportingExcel(true);
+    try {
+      const response = await api.get("/members/export/excel", {
+        responseType: "blob",
+      });
+      const url = window.URL.createObjectURL(new Blob([response.data]));
+      const link = document.createElement("a");
+      link.href = url;
+      link.setAttribute("download", `members_export_${Date.now()}.xlsx`);
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      window.URL.revokeObjectURL(url);
+    } catch (err) {
+      alert(err.response?.data?.message || "Failed to export Excel file");
+    } finally {
+      setIsExportingExcel(false);
+    }
+  };
 
   const handleAction = async (action, id, explicitReason = null) => {
     let payload = {};
@@ -94,6 +121,22 @@ export default function Page() {
         description="Manage all trust members, their types, and approval statuses."
         endpoint="/members"
         schema={memberSchema}
+        headerActions={
+          <Button
+            type="button"
+            variant="outline"
+            onClick={handleExportExcel}
+            disabled={isExportingExcel}
+            className="rounded-xl border-emerald-200 bg-emerald-50 text-emerald-800 hover:bg-emerald-100 font-bold"
+          >
+            {isExportingExcel ? (
+              <Loader2 className="size-4 mr-2 animate-spin" />
+            ) : (
+              <FileSpreadsheet className="size-4 mr-2" />
+            )}
+            Export Excel (.xlsx)
+          </Button>
+        }
         mapEditData={(item) => ({
           ...item,
           fullName: item.user?.fullName || "",

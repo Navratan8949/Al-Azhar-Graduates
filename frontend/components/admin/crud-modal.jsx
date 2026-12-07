@@ -306,9 +306,9 @@ export function CrudModal({ isOpen, onClose, onSubmit, title, schema, initialDat
                       dir={isFieldRTL ? "rtl" : "ltr"}
                       value={fieldValue || ""}
                       onChange={(e) => handleFieldChange(field.name, e.target.value)}
-                      disabled={field.name === "email" && !!initialData}
+                      disabled={(field.name === "email" || field.disabledOnEdit) && !!initialData}
                       className={`w-full rounded-xl border border-slate-200 px-4 py-3 text-sm text-navy shadow-sm focus:border-emerald-500 focus:outline-none focus:ring-4 focus:ring-emerald-500/10 transition-all ${
-                        field.name === "email" && !!initialData ? "bg-slate-100 text-slate-400 cursor-not-allowed" : "bg-white"
+                        (field.name === "email" || field.disabledOnEdit) && !!initialData ? "bg-slate-100 text-slate-400 cursor-not-allowed" : "bg-white"
                       } ${isFieldRTL ? "text-right font-sans" : "text-left"}`}
                       placeholder={field.placeholder || `Enter ${field.label} in ${currentLangObj.label}...`}
                     />

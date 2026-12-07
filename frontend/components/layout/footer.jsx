@@ -71,7 +71,14 @@ export function Footer() {
     try {
       const parsed = JSON.parse(siteContent.contact_info.content);
       if (parsed.address) site.address = parsed.address;
-      if (parsed.email) site.email = parsed.email;
+      if (parsed.email) {
+        site.email = parsed.email;
+        const extraEmails = parsed.email
+          .split(",")
+          .map((e) => e.trim())
+          .filter(Boolean);
+        site.emails = Array.from(new Set([...extraEmails, ...(SITE.emails || [])]));
+      }
       if (parsed.phones && Array.isArray(parsed.phones)) {
         const footerPhones = parsed.phones
           .filter((p) => p.showInFooter)
@@ -208,9 +215,13 @@ export function Footer() {
               </li>
               <li className="flex gap-3">
                 <Mail className="mt-0.5 size-4 shrink-0 text-accent" />
-                <a href={`mailto:${site.email}`} className="hover:text-accent">
-                  {site.email}
-                </a>
+                <span className="flex flex-col gap-0.5">
+                  {(site.emails || [site.email]).map((em) => (
+                    <a key={em} href={`mailto:${em}`} className="hover:text-accent break-all">
+                      {em}
+                    </a>
+                  ))}
+                </span>
               </li>
             </ul>
             <Link

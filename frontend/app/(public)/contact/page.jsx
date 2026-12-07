@@ -24,7 +24,14 @@ export default function Page() {
     try {
       const parsed = JSON.parse(siteContent.contact_info.content);
       if (parsed.address) SITE.address = parsed.address;
-      if (parsed.email) SITE.email = parsed.email;
+      if (parsed.email) {
+        SITE.email = parsed.email;
+        const extraEmails = parsed.email
+          .split(",")
+          .map((e) => e.trim())
+          .filter(Boolean);
+        SITE.emails = Array.from(new Set([...extraEmails, ...(DEFAULT_SITE.emails || [])]));
+      }
       if (parsed.phones && Array.isArray(parsed.phones)) {
         const contactPhones = parsed.phones
           .filter((p) => p.showInContact)
@@ -124,13 +131,18 @@ export default function Page() {
                     </a>
                   ))}
                   <div className="h-px w-full bg-border/60 my-4" />
-                  <a
-                    href={`mailto:${SITE.email}`}
-                    dir="ltr"
-                    className="block text-base font-medium text-muted-foreground hover:text-navy transition-colors break-all text-left"
-                  >
-                    {SITE.email}
-                  </a>
+                  <div className="space-y-1.5">
+                    {(SITE.emails || [SITE.email]).map((em) => (
+                      <a
+                        key={em}
+                        href={`mailto:${em}`}
+                        dir="ltr"
+                        className="block text-base font-medium text-muted-foreground hover:text-navy transition-colors break-all text-left"
+                      >
+                        {em}
+                      </a>
+                    ))}
+                  </div>
                 </div>
               </div>
             </Reveal>

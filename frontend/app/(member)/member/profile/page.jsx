@@ -76,6 +76,14 @@ export default function Page() {
         state: user.state || "",
         bloodGroup: member?.bloodGroup || "",
         occupation: member?.occupation || "",
+        whatsappNumber: member?.whatsappNumber || "",
+        faculty: member?.faculty || "",
+        degree: member?.degree || "",
+        specialization: member?.specialization || "",
+        graduationYear: member?.graduationYear || "",
+        currentInstitution: member?.currentInstitution || "",
+        city: member?.city || "",
+        postalCode: member?.postalCode || "",
       });
     }
   }, [user, member, editOpen]);
@@ -178,18 +186,18 @@ export default function Page() {
               </div>
               <div className="grid sm:grid-cols-2 gap-5">
                 <div className="space-y-2">
-                  <Label className="text-navy font-bold">Full Name</Label>
+                  <Label className="text-navy font-bold">
+                    Full Name <span className="text-[10px] font-normal text-muted-foreground">(Read-only)</span>
+                  </Label>
                   <Input
-                    className="rounded-xl h-11"
+                    className="rounded-xl h-11 bg-slate-100 text-slate-500 cursor-not-allowed"
                     value={formData.fullName}
-                    onChange={(e) =>
-                      setFormData({ ...formData, fullName: e.target.value })
-                    }
-                    required
+                    disabled
+                    readOnly
                   />
                 </div>
                 <div className="space-y-2">
-                  <Label className="text-navy font-bold">Mobile</Label>
+                  <Label className="text-navy font-bold">Registered Mobile Number</Label>
                   <Input
                     className="rounded-xl h-11"
                     value={formData.mobile}
@@ -270,16 +278,96 @@ export default function Page() {
                 </div>
               </div>
               {member && (
-                <div className="space-y-2">
-                  <Label className="text-navy font-bold">Occupation</Label>
-                  <Input
-                    className="rounded-xl h-11"
-                    value={formData.occupation}
-                    onChange={(e) =>
-                      setFormData({ ...formData, occupation: e.target.value })
-                    }
-                  />
-                </div>
+                <>
+                  <div className="grid sm:grid-cols-2 gap-5">
+                    <div className="space-y-2">
+                      <Label className="text-navy font-bold">WhatsApp Number</Label>
+                      <Input
+                        className="rounded-xl h-11"
+                        value={formData.whatsappNumber}
+                        onChange={(e) =>
+                          setFormData({ ...formData, whatsappNumber: e.target.value })
+                        }
+                      />
+                    </div>
+                    <div className="space-y-2">
+                      <Label className="text-navy font-bold">Occupation</Label>
+                      <Input
+                        className="rounded-xl h-11"
+                        value={formData.occupation}
+                        onChange={(e) =>
+                          setFormData({ ...formData, occupation: e.target.value })
+                        }
+                      />
+                    </div>
+                  </div>
+                  <div className="grid sm:grid-cols-2 gap-5">
+                    <div className="space-y-2">
+                      <Label className="text-navy font-bold">Al-Azhar Faculty</Label>
+                      <Input
+                        className="rounded-xl h-11"
+                        value={formData.faculty}
+                        onChange={(e) =>
+                          setFormData({ ...formData, faculty: e.target.value })
+                        }
+                      />
+                    </div>
+                    <div className="space-y-2">
+                      <Label className="text-navy font-bold">Education Level / Degree</Label>
+                      <Input
+                        className="rounded-xl h-11"
+                        value={formData.degree}
+                        onChange={(e) =>
+                          setFormData({ ...formData, degree: e.target.value })
+                        }
+                      />
+                    </div>
+                  </div>
+                  <div className="grid sm:grid-cols-2 gap-5">
+                    <div className="space-y-2">
+                      <Label className="text-navy font-bold">Specialization</Label>
+                      <Input
+                        className="rounded-xl h-11"
+                        value={formData.specialization}
+                        onChange={(e) =>
+                          setFormData({ ...formData, specialization: e.target.value })
+                        }
+                      />
+                    </div>
+                    <div className="space-y-2">
+                      <Label className="text-navy font-bold">Graduation Year</Label>
+                      <Input
+                        className="rounded-xl h-11"
+                        value={formData.graduationYear}
+                        onChange={(e) =>
+                          setFormData({ ...formData, graduationYear: e.target.value })
+                        }
+                      />
+                    </div>
+                  </div>
+                  <div className="grid sm:grid-cols-2 gap-5">
+                    <div className="space-y-2">
+                      <Label className="text-navy font-bold">City</Label>
+                      <Input
+                        className="rounded-xl h-11"
+                        value={formData.city}
+                        onChange={(e) =>
+                          setFormData({ ...formData, city: e.target.value })
+                        }
+                      />
+                    </div>
+                    <div className="space-y-2">
+                      <Label className="text-navy font-bold">Postal Code</Label>
+                      <Input
+                        className="rounded-xl h-11"
+                        value={formData.postalCode}
+                        onChange={(e) =>
+                          setFormData({ ...formData, postalCode: e.target.value })
+                        }
+                      />
+                    </div>
+                  </div>
+                </>
               )}
               <div className="pt-6 flex justify-end gap-3">
                 <Button

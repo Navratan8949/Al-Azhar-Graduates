@@ -1,5 +1,5 @@
 const express = require("express");
-const { applyMembership, getAllMembers, approveMember, rejectMember, getMyProfile, createMemberDirectly, verifyPublicMember, updateMemberAdmin, deleteMemberAdmin } = require("../controllers/member.controller");
+const { applyMembership, getAllMembers, approveMember, rejectMember, getMyProfile, createMemberDirectly, verifyPublicMember, updateMemberAdmin, deleteMemberAdmin, exportMembersExcel } = require("../controllers/member.controller");
 const isAuthenticated = require("../middleware/auth");
 const authorizeRoles = require("../middleware/role");
 const upload = require("../utils/multer");
@@ -20,6 +20,7 @@ router.put("/me", isAuthenticated, upload.single("profileImage"), require("../co
 
 // Admin / Manager / Coordinator routes
 router.get("/", isAuthenticated, authorizeRoles(["admin"]), getAllMembers);
+router.get("/export/excel", isAuthenticated, authorizeRoles(["admin"]), exportMembersExcel);
 router.post("/", isAuthenticated, authorizeRoles(["admin"]), createMemberDirectly);
 router.put("/:id/approve", isAuthenticated, authorizeRoles(["admin"]), approveMember);
 router.put("/:id/reject", isAuthenticated, authorizeRoles(["admin"]), rejectMember);
