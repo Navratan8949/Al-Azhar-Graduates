@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import * as LucideIcons from "lucide-react";
 import { ArrowRight } from "lucide-react";
 import { SectionHeading } from "@/components/shared/section-heading";
@@ -12,8 +13,18 @@ export function FocusAreas() {
   const { t, isRTL, language } = useLanguage();
   const { data: siteContent } = useSelector((state) => state.siteContent);
 
+  const defaultSlugs = [
+    "academic-educational-programs",
+    "arabic-language-programs",
+    "hadith-tafsir-programs",
+    "lectures-from-al-azhar-scholars",
+    "intellectual-outreach-programs",
+    "humanitarian-community-relief",
+  ];
+
   const localizedAreas = [
     {
+      slug: defaultSlugs[0],
       icon: "GraduationCap",
       title: t("activities.academic_title", "Academic & Educational Programs"),
       desc: t("activities.academic_text", "Comprehensive academic and educational programs designed to promote lifelong learning, research, and scholarly development."),
@@ -52,11 +63,19 @@ export function FocusAreas() {
   ];
 
   let areas = localizedAreas;
-  if (siteContent?.focus_areas?.content && language === "en") {
+  if (siteContent?.focus_areas?.content) {
     try {
       const parsed = JSON.parse(siteContent.focus_areas.content);
       if (Array.isArray(parsed) && parsed.length > 0) {
-        areas = parsed;
+        areas =
+          language === "en"
+            ? parsed
+            : parsed.map((item, idx) => ({
+                ...item,
+                title: localizedAreas[idx]?.title || item.title,
+                desc: localizedAreas[idx]?.desc || item.desc,
+                image: item.image || localizedAreas[idx]?.image,
+              }));
       }
     } catch (e) {}
   }
@@ -88,10 +107,14 @@ export function FocusAreas() {
         <div className="mt-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
           {areas.map((a, i) => {
             const Icon = LucideIcons[a.icon] || LucideIcons.Heart;
+            const href = a.link || `/activities/${a.slug || defaultSlugs[i] || i}`;
 
             return (
               <Reveal key={i} delay={(i % 3) * 0.1}>
-                <div className="group relative flex flex-col h-full bg-primary text-white rounded-[2rem] overflow-hidden shadow-lg hover:shadow-2xl shadow-navy/5 hover:shadow-primary/20 hover:-translate-y-2 transition-all duration-500 border border-primary/20 hover:border-accent/50">
+                <Link
+                  href={href}
+                  className="group relative flex flex-col h-full bg-primary text-white rounded-[2rem] overflow-hidden shadow-lg hover:shadow-2xl shadow-navy/5 hover:shadow-primary/20 hover:-translate-y-2 transition-all duration-500 border border-primary/20 hover:border-accent/50"
+                >
                   {/* Image Container */}
                   <div className="relative h-56 w-full overflow-hidden bg-navy">
                     <Image
@@ -130,7 +153,7 @@ export function FocusAreas() {
                       </div>
                     </div>
                   </div>
-                </div>
+                </Link>
               </Reveal>
             );
           })}

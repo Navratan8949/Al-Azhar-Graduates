@@ -130,10 +130,25 @@ export function Hero() {
 
   const defaultSlides = localizedSlidesByLang[language] || localizedSlidesByLang.en;
   let slides = defaultSlides;
-  if (siteContent?.home_hero?.content && language === "en") {
+  if (siteContent?.home_hero?.content) {
     try {
       const parsed = JSON.parse(siteContent.home_hero.content);
-      if (Array.isArray(parsed) && parsed.length > 0) slides = parsed;
+      if (Array.isArray(parsed) && parsed.length > 0) {
+        slides =
+          language === "en"
+            ? parsed
+            : parsed.map((item, idx) => ({
+                ...item,
+                title: defaultSlides[idx % defaultSlides.length]?.title || item.title,
+                highlight:
+                  defaultSlides[idx % defaultSlides.length]?.highlight ||
+                  item.highlight,
+                desc: defaultSlides[idx % defaultSlides.length]?.desc || item.desc,
+                image:
+                  item.image ||
+                  defaultSlides[idx % defaultSlides.length]?.image,
+              }));
+      }
     } catch (e) {
       slides = defaultSlides;
     }
@@ -173,28 +188,36 @@ export function Hero() {
   const prevSlide = () =>
     setCurrentSlide((prev) => (prev === 0 ? slides.length - 1 : prev - 1));
 
+  const activeImage = slides[currentSlide]?.image || defaultSlides[0].image;
+  const isLogoSlide = activeImage === "/logo.png";
+
   return (
-    <section className="relative flex min-h-[90vh] items-center overflow-hidden bg-[#01140e]">
-      {/* Full Bleed Background Slider */}
+    <section className="relative flex min-h-[600px] md:min-h-0 md:aspect-[16/9] w-full items-center overflow-hidden bg-[#01140e]">
+      {/* Full Bleed Background Slider matched to 16:9 aspect ratio */}
       <AnimatePresence initial={false}>
         <motion.div
           key={currentSlide}
-          initial={{ opacity: 0, scale: 1.08 }}
-          animate={{ opacity: 1, scale: 1 }}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: 1.8, ease: "easeInOut" }}
+          transition={{ duration: 1.2, ease: "easeInOut" }}
           className="absolute inset-0 z-0"
         >
           <Image
-            src={slides[currentSlide]?.image || defaultSlides[0].image}
-            alt={slides[currentSlide]?.title}
+            src={activeImage}
+            alt={slides[currentSlide]?.title || "Hero slide"}
             fill
-            priority
-            className="object-cover"
+            priority={currentSlide === 0}
+            fetchPriority={currentSlide === 0 ? "high" : "low"}
+            className={
+              isLogoSlide
+                ? "object-contain p-10 md:p-16 md:object-right"
+                : "object-cover object-center"
+            }
             sizes="100vw"
           />
           {/* Premium Gradient Overlay: Very dark on left for text, fading to right */}
-          <div className="absolute inset-0 bg-gradient-to-r from-[#011c13] via-[#011c13]/80 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#011c13] via-[#011c13]/75 to-transparent" />
           <div className="absolute inset-0 bg-gradient-to-t from-[#011c13] via-transparent to-[#011c13]/40" />
         </motion.div>
       </AnimatePresence>

@@ -18,14 +18,16 @@ export function AboutPreview() {
   let vision = t("home.vision", "To build a strong and united network of Al-Azhar graduates across India...")
   let image = "/al-azhar-cairo.jpg"
 
-  if (siteContent?.about_preview?.content && language === "en") {
+  if (siteContent?.about_preview?.content) {
     try {
       const parsed = JSON.parse(siteContent.about_preview.content)
-      if (siteContent.about_preview.title) title = siteContent.about_preview.title
-      if (parsed.description) description = parsed.description
-      if (parsed.mission) mission = parsed.mission
-      if (parsed.vision) vision = parsed.vision
       if (parsed.image) image = parsed.image
+      if (language === "en") {
+        if (siteContent.about_preview.title) title = siteContent.about_preview.title
+        if (parsed.description) description = parsed.description
+        if (parsed.mission) mission = parsed.mission
+        if (parsed.vision) vision = parsed.vision
+      }
     } catch (e) { }
   }
 

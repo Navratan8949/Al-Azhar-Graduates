@@ -29,15 +29,21 @@ export function FounderMessageSection() {
   let message = paragraphs.join("\n\n")
   let image = "/founder-message.jpg"
 
-  if (siteContent?.founder_message?.content && language === "en") {
+  if (siteContent?.founder_message?.content) {
     try {
       const parsed = JSON.parse(siteContent.founder_message.content)
-      if (parsed.name) name = parsed.name
-      if (parsed.designation) designation = parsed.designation
-      if (parsed.message) message = parsed.message
       if (parsed.image) image = parsed.image
+      if (language === "en") {
+        if (parsed.name) name = parsed.name
+        if (parsed.designation) designation = parsed.designation
+        if (parsed.message) message = parsed.message
+      } else if (siteContent?.founder_message?.translations?.[language]?.content) {
+        message = siteContent.founder_message.translations[language].content
+      }
     } catch (e) {
-      message = siteContent.founder_message.content
+      if (language === "en") {
+        message = siteContent.founder_message.content
+      }
     }
   } else if (siteContent?.founder_message?.translations?.[language]?.content) {
     message = siteContent.founder_message.translations[language].content

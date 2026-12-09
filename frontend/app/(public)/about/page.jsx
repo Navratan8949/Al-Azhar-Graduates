@@ -42,14 +42,16 @@ export default function Page() {
 
   let sections = localizedAboutSections;
 
-  if (siteContent?.about_main?.content && language === "en") {
+  if (siteContent?.about_main?.content) {
     try {
       const parsed = JSON.parse(siteContent.about_main.content);
       if (parsed.image) image = parsed.image;
-      if (Array.isArray(parsed.stats) && parsed.stats.length > 0)
-        stats = parsed.stats;
-      if (Array.isArray(parsed.sections) && parsed.sections.length > 0)
-        sections = parsed.sections;
+      if (language === "en") {
+        if (Array.isArray(parsed.stats) && parsed.stats.length > 0)
+          stats = parsed.stats;
+        if (Array.isArray(parsed.sections) && parsed.sections.length > 0)
+          sections = parsed.sections;
+      }
     } catch (e) {}
   }
 
