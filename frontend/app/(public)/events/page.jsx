@@ -31,8 +31,11 @@ export default function Page() {
       <PageHero
         eyebrow={t("nav.events", "Events")}
         title={t("conferences.title", "Conferences, Seminars & Forums")}
-        description={t("conferences.desc", "Organizing national and international academic conferences, seminars, and intellectual gatherings.")}
-        image="/community-health-camp-india.png"
+        description={t(
+          "conferences.desc",
+          "Organizing national and international academic conferences, seminars, and intellectual gatherings.",
+        )}
+        image="/login-bg.png"
       />
       {loading ? (
         <div className="flex justify-center py-20">

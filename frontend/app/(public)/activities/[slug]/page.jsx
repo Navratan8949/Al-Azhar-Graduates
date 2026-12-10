@@ -30,7 +30,7 @@ export default function ActivityDetailPage() {
       title: t("activities.academic_title", "Academic & Educational Programs"),
       desc: t(
         "activities.academic_text",
-        "Comprehensive academic and educational programs designed to promote lifelong learning, research, and scholarly development."
+        "Comprehensive academic and educational programs designed to promote lifelong learning, research, and scholarly development.",
       ),
       image: "/rural-classroom-children-learning-india.png",
     },
@@ -40,7 +40,7 @@ export default function ActivityDetailPage() {
       title: t("activities.arabic_title", "Arabic Language Programs"),
       desc: t(
         "activities.arabic_text",
-        "Conducting specialized workshops, intensive diploma courses, and certificate programs in Arabic language and linguistics."
+        "Conducting specialized workshops, intensive diploma courses, and certificate programs in Arabic language and linguistics.",
       ),
       image: "/al-azhar-cairo.jpg",
     },
@@ -50,9 +50,9 @@ export default function ActivityDetailPage() {
       title: t("activities.hadith_title", "Hadith & Tafsir Programs"),
       desc: t(
         "activities.hadith_text",
-        "Scholarly lectures and study circles focused on Quranic interpretation, prophetic traditions, and jurisprudence."
+        "Scholarly lectures and study circles focused on Quranic interpretation, prophetic traditions, and jurisprudence.",
       ),
-      image: "/community-health-camp-india.png",
+      image: "/login-bg.png",
     },
     {
       slug: DEFAULT_SLUGS[3],
@@ -60,7 +60,7 @@ export default function ActivityDetailPage() {
       title: t("activities.lectures_title", "Lectures from Al-Azhar Scholars"),
       desc: t(
         "activities.lectures_text",
-        "Online lectures and webinars led by eminent professors and scholars from Al-Azhar University, Cairo."
+        "Online lectures and webinars led by eminent professors and scholars from Al-Azhar University, Cairo.",
       ),
       image: "/women-skill-training-workshop-india.png",
     },
@@ -70,17 +70,20 @@ export default function ActivityDetailPage() {
       title: t("activities.outreach_title", "Intellectual & Outreach Programs"),
       desc: t(
         "activities.empowerment_text",
-        "Empowering Indian scholars through international academic exposure, seminars, conferences, and youth engagement."
+        "Empowering Indian scholars through international academic exposure, seminars, conferences, and youth engagement.",
       ),
       image: "/community-kitchen-serving-food-india.png",
     },
     {
       slug: DEFAULT_SLUGS[5],
       icon: "Heart",
-      title: t("activities.humanitarian_title", "Humanitarian & Community Relief"),
+      title: t(
+        "activities.humanitarian_title",
+        "Humanitarian & Community Relief",
+      ),
       desc: t(
         "activities.humanitarian_text",
-        "Promoting social solidarity through healthcare drives, support for underserved families, educational scholarships, and community relief."
+        "Promoting social solidarity through healthcare drives, support for underserved families, educational scholarships, and community relief.",
       ),
       image: "/tree-plantation-volunteers-india.png",
     },
@@ -102,7 +105,8 @@ export default function ActivityDetailPage() {
             language === "en"
               ? item.desc
               : localizedAreas[idx]?.desc || item.desc,
-          image: item.image || localizedAreas[idx]?.image || "/al-azhar-cairo.jpg",
+          image:
+            item.image || localizedAreas[idx]?.image || "/al-azhar-cairo.jpg",
         }));
       }
     } catch (e) {}
@@ -149,7 +153,9 @@ export default function ActivityDetailPage() {
 
           <h1
             className="font-serif text-3xl sm:text-5xl font-bold leading-tight text-white"
-            style={{ fontFamily: isRTL ? "inherit" : "var(--font-cinzel), serif" }}
+            style={{
+              fontFamily: isRTL ? "inherit" : "var(--font-cinzel), serif",
+            }}
           >
             {activity.title}
           </h1>
@@ -211,4 +217,3 @@ export default function ActivityDetailPage() {
     </div>
   );
 }
-

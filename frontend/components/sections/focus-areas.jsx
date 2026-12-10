@@ -27,37 +27,58 @@ export function FocusAreas() {
       slug: defaultSlugs[0],
       icon: "GraduationCap",
       title: t("activities.academic_title", "Academic & Educational Programs"),
-      desc: t("activities.academic_text", "Comprehensive academic and educational programs designed to promote lifelong learning, research, and scholarly development."),
+      desc: t(
+        "activities.academic_text",
+        "Comprehensive academic and educational programs designed to promote lifelong learning, research, and scholarly development.",
+      ),
       image: "/rural-classroom-children-learning-india.png",
     },
     {
       icon: "BookOpen",
       title: t("activities.arabic_title", "Arabic Language Programs"),
-      desc: t("activities.arabic_text", "Conducting specialized workshops, intensive diploma courses, and certificate programs in Arabic language and linguistics."),
+      desc: t(
+        "activities.arabic_text",
+        "Conducting specialized workshops, intensive diploma courses, and certificate programs in Arabic language and linguistics.",
+      ),
       image: "/al-azhar-cairo.jpg",
     },
     {
       icon: "BookMarked",
       title: t("activities.hadith_title", "Hadith & Tafsir Programs"),
-      desc: t("activities.hadith_text", "Scholarly lectures and study circles focused on Quranic interpretation, prophetic traditions, and jurisprudence."),
-      image: "/community-health-camp-india.png",
+      desc: t(
+        "activities.hadith_text",
+        "Scholarly lectures and study circles focused on Quranic interpretation, prophetic traditions, and jurisprudence.",
+      ),
+      image: "/login-bg.png",
     },
     {
       icon: "Video",
       title: t("activities.lectures_title", "Lectures from Al-Azhar Scholars"),
-      desc: t("activities.lectures_text", "Online lectures and webinars led by eminent professors and scholars from Al-Azhar University, Cairo."),
+      desc: t(
+        "activities.lectures_text",
+        "Online lectures and webinars led by eminent professors and scholars from Al-Azhar University, Cairo.",
+      ),
       image: "/women-skill-training-workshop-india.png",
     },
     {
       icon: "Users2",
       title: t("activities.outreach_title", "Intellectual & Outreach Programs"),
-      desc: t("activities.empowerment_text", "Empowering Indian scholars through international academic exposure, seminars, conferences, and youth engagement."),
+      desc: t(
+        "activities.empowerment_text",
+        "Empowering Indian scholars through international academic exposure, seminars, conferences, and youth engagement.",
+      ),
       image: "/community-kitchen-serving-food-india.png",
     },
     {
       icon: "Heart",
-      title: t("activities.humanitarian_title", "Humanitarian & Community Relief"),
-      desc: t("activities.humanitarian_text", "Promoting social solidarity through healthcare drives, support for underserved families, educational scholarships, and community relief."),
+      title: t(
+        "activities.humanitarian_title",
+        "Humanitarian & Community Relief",
+      ),
+      desc: t(
+        "activities.humanitarian_text",
+        "Promoting social solidarity through healthcare drives, support for underserved families, educational scholarships, and community relief.",
+      ),
       image: "/tree-plantation-volunteers-india.png",
     },
   ];
@@ -100,14 +121,18 @@ export function FocusAreas() {
           <SectionHeading
             eyebrow={t("nav.our_work", "What We Do")}
             title={t("activities.title", "Our Areas of Impact")}
-            description={t("activities.academic_text", "Six focused programs working together to uplift communities and create lasting, measurable change.")}
+            description={t(
+              "activities.academic_text",
+              "Six focused programs working together to uplift communities and create lasting, measurable change.",
+            )}
           />
         </Reveal>
 
         <div className="mt-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
           {areas.map((a, i) => {
             const Icon = LucideIcons[a.icon] || LucideIcons.Heart;
-            const href = a.link || `/activities/${a.slug || defaultSlugs[i] || i}`;
+            const href =
+              a.link || `/activities/${a.slug || defaultSlugs[i] || i}`;
 
             return (
               <Reveal key={i} delay={(i % 3) * 0.1}>
@@ -137,7 +162,11 @@ export function FocusAreas() {
 
                     <h3
                       className="mt-3 mb-2 text-2xl font-bold text-white transition-colors duration-300 group-hover:text-accent tracking-wide"
-                      style={{ fontFamily: isRTL ? "inherit" : "var(--font-cinzel), serif" }}
+                      style={{
+                        fontFamily: isRTL
+                          ? "inherit"
+                          : "var(--font-cinzel), serif",
+                      }}
                     >
                       {a.title}
                     </h3>

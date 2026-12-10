@@ -73,7 +73,10 @@ export default function Page() {
       <PageHero
         eyebrow={t("nav.about", "About Us")}
         title={t("objectives.title", "Our Objectives")}
-        description={t("home.motto", "Moderation is our methodology, unity is our strength, knowledge is our identity, and service to humanity is our mission.")}
+        description={t(
+          "home.motto",
+          "Moderation is our methodology, unity is our strength, knowledge is our identity, and service to humanity is our mission.",
+        )}
         image="/al-azhar-cairo.jpg"
       />
 
@@ -85,7 +88,7 @@ export default function Page() {
               <div className="absolute inset-0 rounded-3xl bg-navy/5 -rotate-6 scale-105 transition-transform duration-500 hover:rotate-0"></div>
               <div className="relative h-full w-full overflow-hidden rounded-3xl shadow-2xl border-4 border-white">
                 <Image
-                  src="/community-health-camp-india.png"
+                  src="/login-bg.png"
                   alt="Our Objectives"
                   fill
                   className="object-cover"
@@ -94,26 +97,39 @@ export default function Page() {
             </div>
             <div className="flex flex-col justify-center">
               <span className="mb-4 inline-flex items-center gap-2 text-sm font-bold uppercase tracking-wider text-accent">
-                <span className="h-[2px] w-8 bg-accent"></span> {t("objectives.title", "Our Objectives")}
+                <span className="h-[2px] w-8 bg-accent"></span>{" "}
+                {t("objectives.title", "Our Objectives")}
               </span>
               <h2
                 className="font-serif text-3xl font-bold tracking-tight text-navy sm:text-4xl md:text-5xl mb-6"
-                style={{ fontFamily: isRTL ? "inherit" : "var(--font-cinzel), serif" }}
+                style={{
+                  fontFamily: isRTL ? "inherit" : "var(--font-cinzel), serif",
+                }}
               >
-                {t("home.vision", "Building a strong national network of Al-Azhar graduates in India contributing to knowledge, peace, understanding, and human development.")}
+                {t(
+                  "home.vision",
+                  "Building a strong national network of Al-Azhar graduates in India contributing to knowledge, peace, understanding, and human development.",
+                )}
               </h2>
               <p className="text-lg leading-relaxed text-muted-foreground mb-6">
-                {t("home.intro", "World Association for Al-Azhar Graduates – India is an academic and intellectual institution uniting Al-Azhar graduates across India, promoting Al-Azhar's message of moderation, scholarship, dialogue, and community service.")}
+                {t(
+                  "home.intro",
+                  "World Association for Al-Azhar Graduates – India is an academic and intellectual institution uniting Al-Azhar graduates across India, promoting Al-Azhar's message of moderation, scholarship, dialogue, and community service.",
+                )}
               </p>
               <p className="text-lg leading-relaxed text-muted-foreground mb-8">
-                {t("home.mission", "To unite Al-Azhar graduates across India, foster academic and intellectual collaboration, spread moderate values, and serve society through knowledge and dialogue.")}
+                {t(
+                  "home.mission",
+                  "To unite Al-Azhar graduates across India, foster academic and intellectual collaboration, spread moderate values, and serve society through knowledge and dialogue.",
+                )}
               </p>
               <div className="flex items-center gap-4">
                 <Link
                   href="/about"
                   className="inline-flex items-center justify-center rounded-xl bg-navy px-6 py-3.5 text-sm font-semibold text-white shadow-lg transition-all hover:-translate-y-0.5 hover:bg-navy/90 hover:shadow-xl"
                 >
-                  {t("about.title", "About Us")} <ArrowRight className="ml-2 size-4 rtl-flip" />
+                  {t("about.title", "About Us")}{" "}
+                  <ArrowRight className="ml-2 size-4 rtl-flip" />
                 </Link>
               </div>
             </div>
@@ -129,12 +145,17 @@ export default function Page() {
           <div className="mx-auto max-w-2xl text-center mb-12 md:mb-20">
             <h2
               className="font-serif text-3xl font-bold tracking-tight text-navy sm:text-4xl"
-              style={{ fontFamily: isRTL ? "inherit" : "var(--font-cinzel), serif" }}
+              style={{
+                fontFamily: isRTL ? "inherit" : "var(--font-cinzel), serif",
+              }}
             >
               {t("objectives.title", "Our Objectives")}
             </h2>
             <p className="mt-4 text-lg leading-8 text-muted-foreground">
-              {t("home.tagline", "Knowledge | Moderation | Unity | Service to Humanity")}
+              {t(
+                "home.tagline",
+                "Knowledge | Moderation | Unity | Service to Humanity",
+              )}
             </p>
           </div>
 
