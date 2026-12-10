@@ -51,10 +51,10 @@ export default function AdminLayout({ children }) {
 
   return (
     <AdminAuthGuard>
-      <div dir="ltr" className="min-h-dvh bg-[#f4f7f6]">
+      <div dir="ltr" className="min-h-dvh bg-[#ebf7ee]">
         <AdminSidebar />
         <div className="flex min-w-0 flex-1 flex-col lg:pl-[260px]">
-          <header className="sticky top-0 z-20 flex h-16 items-center justify-between gap-4 border-b border-navy/5 bg-white/70 px-4 backdrop-blur-xl md:px-8 shadow-[0_4px_24px_rgba(2,61,40,0.04)]">
+          <header className="sticky top-0 z-20 flex h-16 items-center justify-between gap-4 border-b border-navy/10 bg-[#f6fcf8]/85 px-4 backdrop-blur-xl md:px-8 shadow-[0_4px_24px_rgba(65,171,93,0.06)]">
             <div className="flex items-center gap-3 lg:hidden">
               <Sheet>
                 <SheetTrigger className="inline-flex size-9 items-center justify-center rounded-lg border border-navy/20 bg-white text-navy shadow-sm hover:bg-navy/5 transition-colors">
@@ -62,7 +62,7 @@ export default function AdminLayout({ children }) {
                 </SheetTrigger>
                 <SheetContent
                   side="left"
-                  className="w-[260px] bg-gradient-to-b from-navy via-navy to-[#022c1d] p-0 text-white border-none shadow-2xl"
+                  className="w-[260px] bg-gradient-to-b from-navy via-navy to-[#2f8a47] p-0 text-white border-none shadow-2xl"
                 >
                   <SheetTitle className="sr-only">Admin menu</SheetTitle>
                   <div className="border-b border-white/10 px-5 py-6 relative overflow-hidden">
