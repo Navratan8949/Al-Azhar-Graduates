@@ -231,7 +231,7 @@ export function Hero() {
         }}
       />
 
-      <div className="relative z-10 mx-auto w-full max-w-[1440px] px-6 lg:px-12 grid lg:grid-cols-12 gap-8 pt-20 pb-40">
+      <div className="relative z-10 mx-auto w-full max-w-[1440px] px-6 lg:px-12 grid lg:grid-cols-12 gap-8 pt-12 pb-32">
         {/* Left Aligned Content */}
         <div className="lg:col-span-7 xl:col-span-6 flex flex-col items-start text-left">
           <motion.div
@@ -239,7 +239,7 @@ export function Hero() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.2 }}
           >
-            <div className="inline-flex items-center gap-2 rounded-full border border-accent/30 bg-accent/10 px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-accent backdrop-blur-md mb-8">
+            <div className="inline-flex items-center gap-2 rounded-full border border-accent/30 bg-accent/10 px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-accent backdrop-blur-md mb-5">
               <span className="relative flex size-2">
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-75"></span>
                 <span className="relative inline-flex size-2 rounded-full bg-accent"></span>
@@ -258,7 +258,7 @@ export function Hero() {
               className="flex flex-col items-start w-full"
             >
               <h1
-                className="font-serif font-bold leading-[1.1] tracking-tight text-4xl sm:text-6xl lg:text-7xl xl:text-[5.25rem] text-white drop-shadow-2xl"
+                className="font-serif font-bold leading-[1.1] tracking-tight text-3xl sm:text-5xl lg:text-6xl xl:text-[4rem] text-white drop-shadow-2xl"
                 style={{ fontFamily: isRTL ? "inherit" : "var(--font-cinzel), serif" }}
               >
                 {slides[currentSlide]?.title} <br />
@@ -267,7 +267,7 @@ export function Hero() {
                 </span>
               </h1>
 
-              <p className="mt-8 text-lg sm:text-xl leading-relaxed text-white/80 max-w-lg font-medium drop-shadow-md">
+              <p className="mt-5 text-base sm:text-lg leading-relaxed text-white/80 max-w-lg font-medium drop-shadow-md">
                 {slides[currentSlide]?.desc}
               </p>
             </motion.div>
@@ -277,7 +277,7 @@ export function Hero() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.4 }}
-            className="mt-12 flex flex-wrap gap-5"
+            className="mt-7 flex flex-wrap gap-5"
           >
             <Button
               asChild
